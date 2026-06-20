@@ -1,16 +1,69 @@
 const output = document.querySelector(".output");
 output.textContent = "";
+const testArray = [5, 3, 8, 1];
 
-
-for(let i=10; i>=0; i--){
-  const para = document.createElement('p');
-  if(i == 10){
-    para.textContent += `begin countdown, ${i}`;
-  } else if(i == 0) {
-    para.textContent += "blastoff!";
-  } else {
-    para.textContent += `${i}`;
+// camelize("background-color") = backgroundColor
+function camelize(dashedString){
+  const dashedList = dashedString.split('-');
+  const resultList = [dashedList[0]];
+  for(let x = 1; x < dashedList.length; x++){
+    const currentWord = dashedList[x];
+    resultList.push(currentWord.charAt(0).toUpperCase() + currentWord.slice(1));
   }
-  output.appendChild(para)
+  return resultList.join("");
 }
+
+function filterRange(arr, a, b){
+  return arr.filter(x => x>=a && x<=b);
+}
+
+let modifyableArray = [5, 3, 8, 1];
+function filterRangeInPlace(arr, a, b){
+  for(let x = 0; x < arr.length; x++){
+    if(a < arr[x] || b > arr[x]){
+      modifyableArray.splice(x,1)
+      x--;
+    }
+  }
+}
+
+function inplaceSort(arr){
+  arr.sort((a,b)=> a<=b);
+}
+
+function copySorted(arr){
+  return arr.slice().sort()
+}
+
+let simple_arr = [1,2,3];
+let shuffle = function (arr){
+  let orderList = [];
+  let resultArr = [];
+  while(orderList.length < arr.length){
+    let randNum = Math.floor(Math.random() * arr.length);
+    if(!orderList.includes(randNum)){
+      orderList.push(randNum);
+    }
+  }
+  for(let x = 0; x < arr.length; x++){
+    resultArr.push(arr[orderList[x]]);
+  }
+  return resultArr
+}
+
+function uniqueFilter(arr){
+  let resultArr = [];
+  for(item of arr){
+    if(!resultArr.includes(item)){
+      resultArr.push(item)
+    }
+  }
+  return resultArr;
+}
+
+let strings = ["Hare", "Krishna", "Hare", "Krishna",
+  "Krishna", "Krishna", "Hare", "Hare", ":-O"
+];
+
+output.textContent = uniqueFilter(strings);
 
