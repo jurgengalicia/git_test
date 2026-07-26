@@ -1,5 +1,5 @@
 const output = document.querySelector(".output");
-output.textContent = "";
+
 const testArray = [5, 3, 8, 1];
 
 // camelize("background-color") = backgroundColor
@@ -65,11 +65,33 @@ let strings = ["Hare", "Krishna", "Hare", "Krishna",
   "Krishna", "Krishna", "Hare", "Hare", ":-O"
 ];
 
-output.textContent = uniqueFilter(strings);
+//output.textContent = uniqueFilter(strings);
 
 
-let parentDiv = document.querySelector("body");
+let parentDiv = document.querySelector("#parent");
+
+let childPara = document.createElement("p")
+childPara.textContent = "Hey I'm red!"
+childPara.style.color = "red"
+
+let childH3 = document.createElement("h3")
+childH3.textContent = "I'm a blue H3!"
+childH3.style.color = "blue"
+
 let childDiv = document.createElement("div")
-childDiv.textContent = "hello!"
+childDiv.style.border = "1px solid black"
+childDiv.style.backgroundColor = "pink"
+
+let grandchildchildH1 = document.createElement("H1")
+grandchildchildH1.textContent = "I'm in a div"
+let grandchildchildP = document.createElement("p")
+grandchildchildP.textContent = "ME TOO!"
+
+childDiv.appendChild(grandchildchildH1)
+childDiv.appendChild(grandchildchildP)
+
+
+parentDiv.appendChild(childPara);
+parentDiv.appendChild(childH3);
 parentDiv.appendChild(childDiv);
 
