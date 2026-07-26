@@ -67,3 +67,9 @@ let strings = ["Hare", "Krishna", "Hare", "Krishna",
 
 output.textContent = uniqueFilter(strings);
 
+
+let parentDiv = document.querySelector("body");
+let childDiv = document.createElement("div")
+childDiv.textContent = "hello!"
+parentDiv.appendChild(childDiv);
+
