@@ -118,4 +118,7 @@ para.textContent = "We hope you enjoyed the ride";
 sect.appendChild(para);
 const text = document.createTextNode(" -- the premier source for web development knowledge.");
 const linkPara = document.querySelector("p");
-lihnkPara.appendChild(text);
+linkPara.appendChild(text);
+sect.appendChild(linkPara);
+// linkPara.remove();
+para.classList.add("highlight");
