@@ -109,16 +109,26 @@
 // })
 
 
-const link = document.querySelector("a");
-link.textContent = "Mozilla Developer Network";
-link.href = "https://developer.mozilla.org";
-const sect = document.querySelector("section");
-const para = document.createElement("p");
-para.textContent = "We hope you enjoyed the ride";
-sect.appendChild(para);
-const text = document.createTextNode(" -- the premier source for web development knowledge.");
-const linkPara = document.querySelector("p");
-linkPara.appendChild(text);
-sect.appendChild(linkPara);
-// linkPara.remove();
-para.classList.add("highlight");
+
+const button = document.querySelector("#addButton");
+const inputBox = document.querySelector("#item");
+const uList = document.querySelector("#unorderedList");
+
+button.addEventListener("click", (e) =>{
+    e.preventDefault();
+    let grabbedInput = inputBox.value;
+    inputBox.value = "";
+    let listItem = document.createElement("li");
+    let listLabel = document.createElement("span");
+    let delButton = document.createElement("button");
+    listLabel.textContent = grabbedInput;
+    delButton.textContent = "delete";
+    listItem.appendChild(listLabel);
+    listItem.appendChild(delButton);
+    uList.appendChild(listItem);
+    delButton.addEventListener("click", (e) => {
+        delButton.parentElement.remove();
+        inputBox.focus();
+    })
+    inputBox.focus();
+})
